@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Equipos{% endblock %}
+{% block page_title %}Gestión de Equipos{% endblock %}
+{% block page_subtitle %}Inventario de computadores, servidores y dispositivos del laboratorio.{% endblock %}
+
+{% block header_button %}
+<a href="{% url 'equipos_form' %}" class="btn btn-danger px-4 py-2">＋ Nuevo equipo</a>
+{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+  <div class="table-responsive animate__animated animate__fadeInUp animate__delay-1s">
+    <table class="table align-middle shadow-sm rounded-4 overflow-hidden">
+      <thead class="table-light">
+        <tr>
+          <th>Código</th>
+          <th>Tipo</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Ubicación</th>
+          <th>Responsable</th>
+          <th>Estado</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in equipos %}
+        <tr>
+          <td>{{ e.codigo }}</td>
+          <td>{{ e.tipo }}</td>
+          <td>{{ e.marca|default:"—" }}</td>
+          <td>{{ e.modelo|default:"—" }}</td>
+          <td>{{ e.ubicacion }}</td>
+          <td>{{ e.responsable }}</td>
+          <td>
+            {% if e.estado == "Activo" %}
+              <span class="badge bg-success-subtle text-success">{{ e.estado }}</span>
+            {% elif e.estado == "En reparación" %}
+              <span class="badge bg-warning-subtle text-warning">{{ e.estado }}</span>
+            {% elif e.estado == "Dado de baja" %}
+              <span class="badge bg-danger-subtle text-danger">{{ e.estado }}</span>
+            {% else %}
+              <span class="badge bg-secondary-subtle text-light">{{ e.estado }}</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <a href="{% url 'equipos_detail' e.id %}" class="btn btn-sm btn-outline-primary me-1">
+              <i class="bi bi-eye"></i> Ver
+            </a>
+            <a href="{% url 'equipos_edit' e.id %}" class="btn btn-sm btn-outline-success me-1">
+              <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a href="{% url 'equipos_delete' e.id %}" class="btn btn-sm btn-outline-danger"
+               onclick="return confirm('¿Eliminar el equipo {{ e.codigo }}?');">
+              <i class="bi bi-trash"></i> Eliminar
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center text-muted">No hay equipos registrados.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

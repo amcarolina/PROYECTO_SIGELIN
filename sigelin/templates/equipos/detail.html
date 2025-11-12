@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Detalle del equipo{% endblock %}
+{% block page_title %}Ficha del equipo{% endblock %}
+{% block page_subtitle %}Visualización de la información técnica registrada en SIGELIN.{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+  <div class="card-smooth p-4 shadow-sm rounded-4 bg-white">
+
+    <h5 class="fw-bold mb-3"><i class="bi bi-pc-display me-2"></i>{{ equipo.codigo }}</h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <strong>Tipo:</strong> {{ equipo.tipo }}
+      </div>
+      <div class="col-md-6">
+        <strong>Estado:</strong> {{ equipo.estado }}
+      </div>
+      <div class="col-md-6">
+        <strong>Marca:</strong> {{ equipo.marca|default:"—" }}
+      </div>
+      <div class="col-md-6">
+        <strong>Modelo:</strong> {{ equipo.modelo|default:"—" }}
+      </div>
+      <div class="col-md-6">
+        <strong>Ubicación:</strong> {{ equipo.ubicacion }}
+      </div>
+      <div class="col-md-6">
+        <strong>Responsable:</strong> {{ equipo.responsable }}
+      </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-end">
+      <a href="{% url 'equipos_edit' equipo.id %}" class="btn btn-outline-success me-2">
+        <i class="bi bi-pencil"></i> Editar
+      </a>
+      <a href="{% url 'equipos_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}SIGELIN — Mi cuenta{% endblock %}
+{% block page_title %}Configuración de cuenta{% endblock %}
+{% block page_subtitle %}Modifica tu información personal, revisa tu actividad y administra tu seguridad.{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+  <div class="row g-4">
+
+    <!-- Información personal -->
+    <div class="col-lg-6">
+      <div class="profile-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill me-2"></i>Información personal</h5>
+        <form method="POST" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            {{ perfil_form.first_name }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Apellidos</label>
+            {{ perfil_form.last_name }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            {{ perfil_form.email }}
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" name="guardar_perfil" class="btn btn-primary profile-save w-100">
+              <i class="bi bi-save me-2"></i>Guardar cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Cambiar contraseña -->
+    <div class="col-lg-6">
+      <div class="profile-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-lock-fill me-2"></i>Seguridad y contraseña</h5>
+        <form method="POST" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            {{ password_form.old_password.label_tag }}
+            {{ password_form.old_password }}
+          </div>
+          <div class="mb-3">
+            {{ password_form.new_password1.label_tag }}
+            {{ password_form.new_password1 }}
+          </div>
+          <div class="mb-3">
+            {{ password_form.new_password2.label_tag }}
+            {{ password_form.new_password2 }}
+          </div>
+          <button type="submit" name="cambiar_contrasena" class="btn btn-outline-danger profile-password w-100 mt-2">
+            <i class="bi bi-shield-lock-fill me-2"></i>Actualizar contraseña
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Preferencias del usuario -->
+  <div class="row mt-4">
+    <div class="col-lg-6">
+      <div class="profile-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-gear me-2"></i>Preferencias</h5>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input toggle-switch" type="checkbox" data-field="receive_notifications"
+                 {% if request.user.userprofile.receive_notifications %}checked{% endif %}>
+          <label class="form-check-label">Recibir notificaciones por correo</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input toggle-switch" type="checkbox" data-field="dark_mode"
+                 {% if request.user.userprofile.dark_mode %}checked{% endif %}>
+          <label class="form-check-label">Usar modo oscuro automático</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input toggle-switch" type="checkbox" data-field="show_activity"
+                 {% if request.user.userprofile.show_activity %}checked{% endif %}>
+          <label class="form-check-label">Mostrar actividad reciente</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🗑 Eliminar cuenta -->
+    <div class="col-lg-6">
+      <div class="profile-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-trash3 me-2"></i>Cuenta</h5>
+        <p class="text-muted">Si deseas eliminar tu cuenta, puedes hacerlo desde aquí. Esta acción es irreversible.</p>
+        <form id="deleteForm" method="POST" action="{% url 'eliminar_cuenta' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger w-100">
+            <i class="bi bi-x-circle me-2"></i>Eliminar cuenta permanentemente
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🧠 Script funcional -->
+<script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  const csrftoken = getCookie('csrftoken');
+
+  // Actualiza preferencias dinámicamente
+  document.querySelectorAll('.toggle-switch').forEach(el => {
+    el.addEventListener('change', () => {
+      const field = el.dataset.field;
+      const value = el.checked;
+
+      fetch("{% url 'toggle_preference' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrftoken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `field=${field}&value=${value}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (!data.success) alert(" No se pudo actualizar la preferencia.");
+        else if (field === "dark_mode") {
+          // cambia el tema visual real
+          document.documentElement.setAttribute("data-theme", value ? "dark" : "light");
+        }
+      })
+      .catch(() => alert(" Error de conexión con el servidor."));
+    });
+  });
+
+  // Confirmación para eliminar cuenta
+  const deleteForm = document.getElementById("deleteForm");
+  deleteForm.addEventListener("submit", (e) => {
+    if (!confirm("¿Seguro que deseas eliminar tu cuenta? Esta acción no se puede deshacer.")) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+<style>
+  .profile-card {
+    background: var(--color-card);
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+  [data-theme="dark"] .profile-card {
+    background: #181818 !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+  }
+
+  [data-theme="dark"] .profile-card h5 {
+    color: #ff4d5a !important;
+  }
+
+  [data-theme="dark"] .form-check-label {
+    color: #ddd !important;
+  }
+
+  [data-theme="dark"] .btn-outline-danger:hover {
+    background-color: #ff4d5a !important;
+    color: white !important;
+  }
+</style>
+
+{% endblock %}

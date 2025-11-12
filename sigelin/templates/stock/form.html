@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Registrar repuesto{% endblock %}
+{% block page_title %}Registrar / Editar repuesto{% endblock %}
+{% block page_subtitle %}Agrega o modifica piezas, componentes o materiales del inventario SIGELIN.{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+  <div class="card-smooth p-4 shadow-sm rounded-4 bg-white">
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="row g-4 align-items-end">
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Nombre del repuesto:</label>
+          {{ form.nombre }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Tipo:</label>
+          {{ form.tipo }}
+        </div>
+
+        <div class="col-md-4 d-none" id="otroTipoContainer">
+          <label class="form-label fw-semibold">Especificar tipo:</label>
+          <input type="text" name="otro_tipo" id="otro_tipo" class="form-control" placeholder="Ej: Fuente de poder, adaptador...">
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label fw-semibold">Descripción:</label>
+          {{ form.descripcion }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Cantidad disponible:</label>
+          {{ form.cantidad }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Stock mínimo:</label>
+          {{ form.stock_minimo }}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Ubicación:</label>
+          {{ form.ubicacion }}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Responsable:</label>
+          {{ form.responsable }}
+        </div>
+
+      </div>
+
+      <div class="d-flex justify-content-end mt-4">
+        <a href="{% url 'stock_list' %}" class="btn btn-outline-secondary me-2">Cancelar</a>
+        <button type="submit" class="btn btn-danger">Guardar</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tipoSelect = document.querySelector("#id_tipo");
+    const otroTipoContainer = document.querySelector("#otroTipoContainer");
+
+    function toggleOtroTipo() {
+      if (tipoSelect.value === "Otro") {
+        otroTipoContainer.classList.remove("d-none");
+      } else {
+        otroTipoContainer.classList.add("d-none");
+        document.querySelector("#otro_tipo").value = "";
+      }
+    }
+
+    tipoSelect.addEventListener("change", toggleOtroTipo);
+    toggleOtroTipo(); 
+  });
+</script>
+{% endblock %}

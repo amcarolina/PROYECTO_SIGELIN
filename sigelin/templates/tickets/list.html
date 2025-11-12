@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Tickets{% endblock %}
+{% block page_title %}Gestión de tickets{% endblock %}
+{% block page_subtitle %}Diagnóstico, repuestos y cierre de solicitudes.{% endblock %}
+
+{% block header_button %}
+<a href="{% url 'ticket_form' %}" class="btn btn-danger px-4 py-2">＋ Nuevo ticket</a>
+{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+
+  <form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">Buscar:</label>
+      <input type="text" name="q" class="form-control" placeholder="Equipo o problema" value="{{ query }}">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Estado:</label>
+      <select name="estado" class="form-select">
+        <option value="">Todos</option>
+        {% for e,v in estados %}
+        <option value="{{ e }}" {% if estado == e %}selected{% endif %}>{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Asignado a:</label>
+      <input type="text" name="asignado_a" class="form-control" placeholder="Nombre del técnico" value="{{ asignado }}">
+    </div>
+
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-primary"><i class="bi bi-funnel me-2"></i>Filtrar</button>
+    </div>
+  </form>
+
+  <div class="table-responsive animate__animated animate__fadeInUp animate__delay-1s">
+    <table class="table align-middle shadow-sm rounded-4 overflow-hidden">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Equipo</th>
+          <th>Problema</th>
+          <th>Estado</th>
+          <th>Asignado a</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for ticket in tickets %}
+        <tr>
+          <td>{{ ticket.id }}</td>
+          <td>{{ ticket.equipo }}</td>
+          <td>{{ ticket.problema }}</td>
+          <td>
+            {% if ticket.estado == "Abierto" %}
+              <span class="badge bg-warning-subtle text-warning">Abierto</span>
+            {% elif ticket.estado == "Cerrado" %}
+              <span class="badge bg-success-subtle text-success">Cerrado</span>
+            {% else %}
+              <span class="badge bg-secondary-subtle text-light">—</span>
+            {% endif %}
+          </td>
+          <td>{{ ticket.asignado_a|default:"—" }}</td>
+          <td class="text-end">
+            <a href="{% url 'ticket_detail' ticket.id %}" class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-eye"></i> Ver
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted">No hay tickets registrados.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

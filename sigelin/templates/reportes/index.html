@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Reportes{% endblock %}
+{% block page_title %}Reportes y estadísticas{% endblock %}
+{% block page_subtitle %}Fallas recurrentes, consumo de piezas y métricas operativas.{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+  <div class="row g-4">
+    
+    <div class="col-md-6">
+      <div class="card-smooth animate__animated animate__fadeInUp">
+        <h5 class="text-danger fw-bold">Equipos con más fallas</h5>
+        <p class="text-muted small">Últimos 30 días</p>
+        <ul class="list-group small">
+          {% for e in equipos_fallados %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ e.equipo }}</span>
+            <span>{{ e.total_tickets }} tickets</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center">No hay registros</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card-smooth animate__animated animate__fadeInUp animate__delay-1s">
+        <h5 class="text-danger fw-bold">Repuestos más usados</h5>
+        <p class="text-muted small">Últimos 30 días</p>
+        <ul class="list-group small">
+          {% for r in repuestos_usados %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ r.nombre }}</span>
+            <span>{{ r.cantidad }} usos</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted text-center">No hay registros</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Panel principal{% endblock %}
+{% block page_title %}Panel principal{% endblock %}
+{% block page_subtitle %}Gestión centralizada de equipos, tickets y stock con trazabilidad.{% endblock %}
+
+{% block header_button %}
+<a href="/equipos/nuevo/" class="btn btn-danger px-4 py-2 shadow-sm rounded-3 fw-semibold">
+  ＋ Registrar equipo
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 animate__animated animate__fadeInUp">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-danger fw-semibold mb-1"><i class="bi bi-cpu me-2"></i>Equipos críticos</h6>
+            <p class="text-muted small mb-0">Equipos en mantenimiento o fuera de servicio</p>
+          </div>
+          <span class="badge bg-danger fs-6 px-3 py-2">{{ criticos_equipos }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 animate__animated animate__fadeInUp animate__delay-1s">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-danger fw-semibold mb-1"><i class="bi bi-tools me-2"></i>Tickets abiertos</h6>
+            <p class="text-muted small mb-0">Reportes pendientes por resolver</p>
+          </div>
+          <span class="badge bg-warning text-dark fs-6 px-3 py-2">{{ tickets_abiertos }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 animate__animated animate__fadeInUp animate__delay-2s">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-danger fw-semibold mb-1"><i class="bi bi-exclamation-triangle me-2"></i>Stock bajo</h6>
+            <p class="text-muted small mb-0">Repuestos con cantidad inferior al mínimo</p>
+          </div>
+          <span class="badge bg-secondary fs-6 px-3 py-2">{{ repuestos_criticos }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center animate__animated animate__fadeInUp">
+        <i class="bi bi-laptop fs-2 text-danger mb-3"></i>
+        <h5 class="fw-semibold">Equipos</h5>
+        <p class="text-muted small mb-3">Inventario con QR, ubicación y responsable.</p>
+        <a href="/equipos/" class="stretched-link text-danger fw-semibold small">Ir a módulo →</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center animate__animated animate__fadeInUp animate__delay-1s">
+        <i class="bi bi-tools fs-2 text-danger mb-3"></i>
+        <h5 class="fw-semibold">Tickets</h5>
+        <p class="text-muted small mb-3">Diagnóstico, repuestos y cierre.</p>
+        <a href="/tickets/" class="stretched-link text-danger fw-semibold small">Ir a módulo →</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center animate__animated animate__fadeInUp animate__delay-2s">
+        <i class="bi bi-box-seam fs-2 text-danger mb-3"></i>
+        <h5 class="fw-semibold">Stock</h5>
+        <p class="text-muted small mb-3">Alertas de mínimos y catálogo.</p>
+        <a href="/stock/" class="stretched-link text-danger fw-semibold small">Ir a módulo →</a>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center animate__animated animate__fadeInUp animate__delay-3s">
+        <i class="bi bi-bar-chart-line fs-2 text-danger mb-3"></i>
+        <h5 class="fw-semibold">Reportes</h5>
+        <p class="text-muted small mb-3">Fallas, consumos y rendimiento.</p>
+        <a href="/reportes/" class="stretched-link text-danger fw-semibold small">Ir a módulo →</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

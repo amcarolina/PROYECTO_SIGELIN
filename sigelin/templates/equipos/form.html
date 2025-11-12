@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}SIGELIN — Registrar equipo{% endblock %}
+{% block page_title %}Registrar / Editar equipo{% endblock %}
+{% block page_subtitle %}Formulario para añadir o modificar equipos del inventario.{% endblock %}
+
+{% block content %}
+<div class="card-smooth animate__animated animate__fadeIn">
+  <form method="POST" novalidate>
+    {% csrf_token %}
+    <div class="row g-4">
+
+      <!-- Código -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Código de inventario:</label>
+        {{ form.codigo }}
+      </div>
+
+      <!-- Tipo -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Tipo de equipo:</label>
+        {{ form.tipo }}
+      </div>
+
+      <!-- Campo extra "Otro" -->
+      <div class="col-md-4 d-none" id="otroTipoContainer">
+        <label class="form-label fw-semibold">Especificar tipo:</label>
+        <input type="text" id="otro_tipo" name="otro_tipo" class="form-control" placeholder="Ej: Mini PC, Chromebook ...">
+      </div>
+
+      <!-- Marca -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Marca:</label>
+        {{ form.marca }}
+      </div>
+
+      <!-- Modelo -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Modelo:</label>
+        {{ form.modelo }}
+      </div>
+
+      <!-- Número de serie -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Número de serie:</label>
+        {{ form.numero_serie }}
+      </div>
+
+      <!-- Especificaciones -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Procesador:</label>
+        {{ form.procesador }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Memoria RAM:</label>
+        {{ form.memoria_ram }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Almacenamiento:</label>
+        {{ form.almacenamiento }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Sistema Operativo:</label>
+        {{ form.sistema_operativo }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Ubicación física:</label>
+        {{ form.ubicacion }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Responsable asignado:</label>
+        {{ form.responsable }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Estado actual:</label>
+        {{ form.estado }}
+      </div>
+    </div>
+
+    <div class="mt-4 text-end">
+      <button type="submit" class="btn btn-danger px-4 py-2">
+         Guardar equipo
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Script que muestra el campo extra al seleccionar “Otro” -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tipoSelect = document.querySelector("#id_tipo");
+    const otroTipoContainer = document.querySelector("#otroTipoContainer");
+    const otroTipoInput = document.querySelector("#otro_tipo");
+
+    function toggleOtroTipo() {
+      if (tipoSelect && tipoSelect.value === "Otro") {
+        otroTipoContainer.classList.remove("d-none");
+      } else {
+        otroTipoContainer.classList.add("d-none");
+        otroTipoInput.value = "";
+      }
+    }
+
+    if (tipoSelect) {
+      tipoSelect.addEventListener("change", toggleOtroTipo);
+      toggleOtroTipo();  // ejecuta al cargar
+    }
+  });
+</script>
+{% endblock %}
+
+
+
